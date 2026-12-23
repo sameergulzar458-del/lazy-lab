@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <title>Lazy Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #eef2f7; background: #080b10;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    .panel {
+      width: min(100%, 390px); padding: 34px; border: 1px solid #202a36;
+      border-radius: 18px; background: #101722;
+      box-shadow: 0 24px 80px #0008;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; color: #07130f; background: #39d5a0;
+      font-weight: 900; font-size: 21px;
+    }
+    h1 { margin: 0; letter-spacing: 1.5px; font-size: 23px; }
+    .tagline { margin: 0 0 30px 54px; color: #8291a4; font-size: 10px; letter-spacing: 2px; }
+    h2 { margin: 0 0 8px; font-size: 23px; }
+    .intro { margin: 0 0 25px; color: #9aa8b8; font-size: 14px; }
+    label { display: block; margin: 17px 0 8px; color: #d5deea; font-size: 13px; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid #2b3949;
+      border-radius: 9px; outline: none; color: #f3f6fa; background: #182332;
+      font: inherit; font-size: 14px;
+    }
+    input:focus { border-color: #39d5a0; box-shadow: 0 0 0 3px #39d5a01c; }
+    button {
+      width: 100%; margin-top: 25px; padding: 13px; border: 0;
+      border-radius: 9px; color: #07130f; background: #39d5a0;
+      font-size: 14px; font-weight: 750; cursor: pointer;
+    }
+    button:hover { background: #55e3b2; }
+    .foot { margin: 22px 0 0; color: #667589; text-align: center; font-size: 11px; }
+    .error { min-height: 16px; margin: 9px 0 0; color: #ff9a9a; font-size: 12px; }
+    body.blank { display: block; padding: 0; background: #000; }
+    body.blank .panel { display: none; }
+  </style>
+</head>
+<body>
+  <main class="panel" aria-label="Lazy Lab demo sign in">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">L</div>
+      <h1>LAZY LAB</h1>
+    </div>
+    <p class="tagline">CYBERSECURITY • LEARNING • LAB</p>
+
+    <h2>Welcome Back</h2>
+    <p class="intro">Sign in to your educational lab.</p>
+
+    <form id="login-form" autocomplete="off">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter your password" required>
+
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit">Sign In</button>
+    </form>
+    <p class="foot">Educational Demo • Lazy Lab</p>
+  </main>
+
+  <script>
+    // Demo only: no credentials are transmitted, saved, or validated.
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.body.classList.add('blank');
+      document.body.replaceChildren();
+      document.body.style.cssText = 'margin:0;min-height:100vh;background:#000;';
+    });
+  </script>
+</body>
+</html>
